@@ -18,16 +18,1538 @@
       --border: #293a32;
       --danger: #f87171;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     body {
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 52px;
     }
+
     header {
+      background: radial-gradient(circle at top right, rgba(234, 179, 8, 0.18), transparent 45%),
+                  linear-gradient(135deg, #0b1410, #163324 60%, #112219);
+      color: #fff;
+      padding: 22px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wolf-icon {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-gold {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      background: rgba(234, 179, 8, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 21, 18, 0.72);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+    }
+
+    .user-pill {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav button {
+      flex: 1;
+      min-width: 115px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover {
+      color: var(--text);
+      border-color: #3b5247;
+    }
+
+    nav button.active {
+      background: var(--accent);
+      color: #08130c;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 840px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin: 12px 0 6px;
+      color: var(--gold);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .banner-notice {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fef08a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .calc-result {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: none;
+    }
+
+    .calc-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .metric-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .metric-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chart-toggle {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chart-toggle button {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chart-toggle button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-width: 420px;
+      height: 210px;
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #d7e4dc;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .btn {
+      margin-top: 12px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #07120b;
+      border: none;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      margin-top: 0;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--card-elevated);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .log-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .log-item:first-child {
+      border-top: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+      color: #dce8e1;
+    }
+
+    .plan-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      margin-top: 10px;
+    }
+
+    .week-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .week-nav-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .week-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+      border: 1px solid var(--border);
+    }
+
+    .week-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .plan-day {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .plan-day:last-child {
+      border-bottom: none;
+    }
+
+    .plan-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .plan-check input {
+      width: auto;
+      transform: scale(1.2);
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .auth-tabs button {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-tabs button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .auth-msg {
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .plan-day {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- SVG ikonica vučije glave -->
+        <svg class="wolf-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ikonica vučije glave">
+          <circle cx="32" cy="32" r="30" fill="#1b2d24" stroke="#22c55e" stroke-width="2" />
+          <path d="M15 24L12 10L25 18L15 24Z" fill="#cbd5e1" />
+          <path d="M49 24L52 10L39 18L49 24Z" fill="#cbd5e1" />
+          <path d="M16 21L14 13L22 18L16 21Z" fill="#eab308" />
+          <path d="M48 21L50 13L42 18L48 21Z" fill="#eab308" />
+          <path d="M14 25L32 17L50 25L46 41L32 54L18 41L14 25Z" fill="#e2e8f0" />
+          <path d="M18 41L32 54L46 41L38 35H26L18 41Z" fill="#94a3b8" />
+          <path d="M21 29L27 31L22 33L21 29Z" fill="#eab308" />
+          <path d="M43 29L37 31L42 33L43 29Z" fill="#eab308" />
+          <path d="M29 44H35L32 48L29 44Z" fill="#0f172a" />
+        </svg>
+        <div>
+          <h1>St3pski vuk <span class="tag-gold">Trkačka baza</span></h1>
+          <p>Akademija • Dnevnik • Ishrana • Planer treninga</p>
+        </div>
+      </div>
+
+      <div class="auth-bar" id="authBar"></div>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <button class="active" data-tab="akademija">Akademija</button>
+    <button data-tab="dnevnik">Dnevnik</button>
+    <button data-tab="ishrana">Ishrana</button>
+    <button data-tab="planer">Planer treninga</button>
+  </nav>
+
+  <main>
+    <!-- KARTICA ZA REGISTRACIJU I PRIJAVU -->
+    <section class="card" id="authCard">
+      <h2>Nalog trkača — Prijava i registracija</h2>
+      <p class="muted">Svaki korisnik na ovom uređaju dobija svoj poseban dnevnik i označene treninge po sedmicama. (Za prijavu na različitim uređajima kasnije povezujemo besplatnu cloud bazu).</p>
+
+      <div class="auth-tabs" style="margin-top: 12px;">
+        <button type="button" class="active" id="showLoginBtn">Prijava</button>
+        <button type="button" id="showRegisterBtn">Registracija</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-grid">
+          <div>
+            <label for="authUsername">Korisničko ime</label>
+            <input type="text" id="authUsername" placeholder="npr. vuk_trkach" required />
+          </div>
+          <div>
+            <label for="authPassword">Lozinka</label>
+            <input type="password" id="authPassword" placeholder="Unesi lozinku" required />
+          </div>
+        </div>
+        <button type="submit" class="btn" id="authSubmitBtn">Prijavi se</button>
+        <div id="authMessage" class="auth-msg"></div>
+      </form>
+    </section>
+
+    <!-- 1. AKADEMIJA -->
+    <section id="akademija" class="section active">
+      <div class="card">
+        <h2>1. Fiziologija trčanja</h2>
+        <p class="muted">Kako tijelo proizvodi energiju i prilagođava se naporu.</p>
+        <ul>
+          <li><strong>Aerobna zona (lako trčanje):</strong> Mišići dobijaju dovoljno kiseonika, sagorijeva se kombinacija masti i glikogena, a razgovor tokom trčanja je lagan. Tu se gradi baza i kapilarna mreža.</li>
+          <li><strong>Anaerobni prag:</strong> Tačka iznad koje se laktat nakuplja brže nego što ga tijelo čisti. Tempo je zahtjevan i kratko se održava.</li>
+          <li><strong>Oporavak i superkompenzacija:</strong> Tijelo ne jača <em>tokom</em> samog treninga, nego <em>između</em> treninga – dok spavaš, jedeš i odmaraš.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Trening i tijelo</h2>
+        <ul>
+          <li><strong>Različite vrste treninga:</strong> Lako trčanje (većina volumena za dugoročni napredak), tempo (stabilan brži ritam), intervali (kratke brze dionice sa oporavkom) i dugo trčanje (izdržljivost).</li>
+          <li><strong>Prevencija povreda:</strong> Većina povreda dolazi od naglog povećanja kilometraže ili prebrzog trčanja lakih dana. Dodaj 1–2 kratka treninga snage sedmično (gluteusi, listovi, trup).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Zone pulsa i ritam napora</h2>
+        <ul>
+          <li><strong>Zona 2 (opuštena baza):</strong> Oko 60–70% maksimalnog pulsa. Možeš pričati u punim rečenicama bez hvatanja zraka; razvija mitohondrije i ekonomičnost trčanja.</li>
+          <li><strong>Zona 3 i 4 (tempo i prag):</strong> Oko 75–88% maksimalnog pulsa. Razgovor je otežan (kratke fraze), odlična za poboljšanje tempa na 5 km i 10 km.</li>
+          <li><strong>Zona 5 (maksimalni napor/intervali):</strong> Kratke brze dionice uz potpun oporavak — koristi se pametno i rijetko, uz dobro zagrijavanje.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Najčešće povrede i kako ih izbjeći</h2>
+        <ul>
+          <li><strong>Koljeno trkača i ahilova tetiva:</strong> Često se jave kad se naglo poveća dužina trčanja ili brzina na uzbrdicama/tvrdoj podlozi. Rješenje je postepeno povećanje opterećenja i jačanje gluteusa i listova.</li>
+          <li><strong>„Shin splints“ (bol u potkoljenici):</strong> Često povezan sa istrošenim patikama ili previše naglih ubrzanja. Obrati pažnju na stanje patika i podlogu.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>5. Slušaj svoje tijelo</h2>
+        <ul>
+          <li><strong>Signali umora:</strong> Neuobičajeno visok jutarnji puls, težak osjećaj u nogama pri sporom tempu, loš san ili razdražljivost su znak da smanjiš intenzitet ili uzmeš slobodan dan.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. DNEVNIK -->
+    <section id="dnevnik" class="section">
+      <div class="banner-notice" id="prefillNotice"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="totalKm">0.0 km</div>
+          <div class="stat-label">Ukupno kilometara</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="totalRuns">0</div>
+          <div class="stat-label">Broj treninga</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="avgPace">-</div>
+          <div class="stat-label">Prosječan tempo</div>
+        </div>
+      </div>
+
+      <!-- GRAFIKON NAPRETKA -->
+      <div class="card">
+        <div class="chart-header">
+          <div>
+            <h2 style="margin-bottom: 2px;">Grafikon napretka po treninzima</h2>
+            <p class="muted" id="chartSubtitle">Kilometraža (km) kroz zabilježene treninge</p>
+          </div>
+          <div class="chart-toggle">
+            <button type="button" class="active" id="chartKmBtn">Kilometri (km)</button>
+            <button type="button" id="chartPaceBtn">Tempo (min/km)</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="progressChart" class="chart-svg" viewBox="0 0 640 210" aria-label="Grafikon napretka treninga"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Novi unos u dnevnik (<span id="activeRunnerLabel">Gost</span>)</h2>
+        <form id="runForm">
+          <div class="form-grid">
+            <div>
+              <label for="date">Datum</label>
+              <input type="date" id="date" required />
+            </div>
+            <div>
+              <label for="type">Vrsta treninga</label>
+              <select id="type">
+                <option value="Lako trčanje">Lako trčanje</option>
+                <option value="Tempo">Tempo</option>
+                <option value="Intervali">Intervali</option>
+                <option value="Dugo trčanje">Dugo trčanje</option>
+              </select>
+            </div>
+            <div>
+              <label for="distance">Kilometri (km)</label>
+              <input type="number" id="distance" step="0.1" min="0.1" placeholder="npr. 5.2" required />
+            </div>
+            <div>
+              <label for="minutes">Vrijeme (minuti)</label>
+              <input type="number" id="minutes" step="0.5" min="1" placeholder="npr. 30" required />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <label for="notes">Osjećaj i bilješka</label>
+            <textarea id="notes" placeholder="Kako si se osjećao/la, podloga, vrijeme..."></textarea>
+          </div>
+          <button type="submit" class="btn">Sačuvaj trening</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Zabilježeni treninzi</h2>
+        <div id="runsList"></div>
+      </div>
+    </section>
+
+    <!-- 3. ISHRANA -->
+    <section id="ishrana" class="section">
+      <!-- KALKULATOR KALORIJA I UNOSA VODE -->
+      <div class="card">
+        <h2>Kalkulator dnevnih kalorija i unosa vode</h2>
+        <p class="muted">Okvirni proračun dnevnih potreba za energijom, makronutrijentima i tečnošću za trkače.</p>
+
+        <form id="nutritionCalcForm" style="margin-top: 10px;">
+          <div class="form-grid">
+            <div>
+              <label for="calcSex">Spol</label>
+              <select id="calcSex">
+                <option value="male">Muškarac</option>
+                <option value="female">Žena</option>
+              </select>
+            </div>
+            <div>
+              <label for="calcAge">Godine</label>
+              <input type="number" id="calcAge" min="14" max="95" value="28" required />
+            </div>
+            <div>
+              <label for="calcHeight">Visina (cm)</label>
+              <input type="number" id="calcHeight" min="130" max="225" value="178" required />
+            </div>
+            <div>
+              <label for="calcWeight">Težina (kg)</label>
+              <input type="number" id="calcWeight" min="38" max="200" step="0.5" value="75" required />
+            </div>
+            <div>
+              <label for="calcActivity">Dnevna aktivnost / trčanje</label>
+              <select id="calcActivity">
+                <option value="1.375">Lagano (1–3x trčanje sedmično)</option>
+                <option value="1.55" selected>Umjereno (3–5x trčanje sedmično)</option>
+                <option value="1.725">Visoko (5–6x trening / duža trčanja)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calcGoal">Cilj</label>
+              <select id="calcGoal">
+                <option value="maintain" selected>Održavanje forme</option>
+                <option value="cut">Blagi deficit (-350 kcal)</option>
+                <option value="bulk">Više energije za treninge (+300 kcal)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calcRunMins">Trčanje danas (minuta)</label>
+              <input type="number" id="calcRunMins" min="0" max="300" step="5" value="40" required />
+            </div>
+          </div>
+          <button type="submit" class="btn">Izračunaj potrebe</button>
+        </form>
+
+        <div class="calc-result" id="nutritionCalcResult"></div>
+      </div>
+
+      <div class="card">
+        <h2>Šta je dobro, a šta izbjegavati</h2>
+        <ul>
+          <li><strong>Ugljeni hidrati (glavno gorivo):</strong> Zob, riža, krompir, tjestenina, voće i hljeb pune rezerve glikogena u mišićima i jetri.</li>
+          <li><strong>Proteini (oporavak tkiva):</strong> Jaja, piletina, riba, jogurt, svježi sir, mahunarke i tofu pomažu obnovu mišićnih vlakana nakon treninga.</li>
+          <li><strong>Šta ograničiti pred trčanje:</strong> Tešku i masnu hranu, previše vlakana neposredno prije trčanja i potpuno nove namirnice na dan trke.</li>
+          <li><strong>Hidratacija:</strong> Pij vodu ravnomjerno tokom dana; kod trčanja preko 60 minuta ili po vrućini dodaj elektrolite.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Praktični recepti i ideje za obroke</h2>
+        <h3>1. Brzi doručak 60–90 min prije trčanja</h3>
+        <p class="muted">Zobena kaša sa bananom i malo meda: 60 g zobenih pahuljica, 1 banana, prstohvat cimeta i kašičica meda. Lako se vari i daje stabilnu energiju.</p>
+
+        <h3>2. Obrok nakon treninga za oporavak</h3>
+        <p class="muted">Zdjelica grčkog jogurta ili skyra sa bobičastim voćem i šakom granole — kombinacija proteina i ugljenih hidrata.</p>
+
+        <h3>3. Glavni obrok poslije napornog dana</h3>
+        <p class="muted">Pečeni krompir ili riža, komad piletine ili lososa, povrće i maslinovo ulje.</p>
+      </div>
+    </section>
+
+    <!-- 4. PLANER TRENINGA -->
+    <section id="planer" class="section">
+      <div class="card">
+        <h2>Planer treninga po nivoima i sedmicama</h2>
+        <p class="muted">Izaberi program, napreduj kroz sedmice i klikni <strong>+ U dnevnik</strong> da prebaciš odrađeno trčanje direktno u svoj dnevnik.</p>
+        <div class="plan-controls">
+          <div style="min-width: 240px; flex: 1;">
+            <label for="planSelect">Izaberi program</label>
+            <select id="planSelect">
+              <option value="5k_pocetnik">Prvih 5 km (8 sedmica — početnički)</option>
+              <option value="10k_napredak">Napredak na 10 km (8 sedmica — srednji)</option>
+              <option value="polumaraton_21k">Polumaraton 21,1 km (10 sedmica — izdržljivost)</option>
+              <option value="odrzavanje_brzina">Održavanje forme i brzine (8 sedmica — ritam)</option>
+            </select>
+          </div>
+          <div style="min-width: 170px;">
+            <label for="weekSelect">Sedmica / Nivo</label>
+            <select id="weekSelect"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="week-switcher">
+          <div>
+            <h2 id="planTitle" style="margin-bottom: 2px;">Sedmični raspored</h2>
+            <p class="muted" id="weekSubtitle"></p>
+          </div>
+          <div class="week-nav-btns">
+            <button type="button" class="btn btn-sm btn-outline" id="prevWeekBtn">← Prethodna</button>
+            <button type="button" class="btn btn-sm" id="nextWeekBtn">Sljedeća →</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted);">
+          <span id="weekProgressText">Završeno: 0 / 7 treninga</span>
+          <span id="weekPercentText">0%</span>
+        </div>
+        <div class="week-progress-bar">
+          <div class="week-progress-fill" id="weekProgressFill"></div>
+        </div>
+
+        <div id="planDays"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Navigacija između kartica
+    const tabButtons = document.querySelectorAll("nav button");
+    const sections = document.querySelectorAll(".section");
+
+    function openTab(tabName) {
+      tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      sections.forEach((s) => s.classList.toggle("active", s.id === tabName));
+      if (tabName === "dnevnik") {
+        renderChart();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+
+    // Korisnički sistem (lokalni nalozi)
+    const USERS_KEY = "stepski_vuk_users_v1";
+    const CURRENT_USER_KEY = "stepski_vuk_current_user_v1";
+    let authMode = "login";
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      return localStorage.getItem(CURRENT_USER_KEY) || "gost";
+    }
+
+    function setCurrentUser(username) {
+      localStorage.setItem(CURRENT_USER_KEY, username);
+      updateAuthUI();
+      renderRuns();
+      populateWeeksDropdown(0);
+      renderPlan();
+    }
+
+    function updateAuthUI() {
+      const currentUser = getCurrentUser();
+      const authBar = document.getElementById("authBar");
+      const authCard = document.getElementById("authCard");
+      const activeRunnerLabel = document.getElementById("activeRunnerLabel");
+
+      activeRunnerLabel.textContent = currentUser === "gost" ? "Gost (lokalni režim)" : currentUser;
+
+      if (currentUser !== "gost") {
+        authBar.innerHTML = `
+          <span>Prijavljen: <span class="user-pill">${currentUser}</span></span>
+          <button type="button" class="btn btn-sm btn-outline" onclick="logoutUser()">Odjavi se</button>
+        `;
+        authCard.style.display = "none";
+      } else {
+        authBar.innerHTML = `
+          <span class="muted">Režim: <strong>Gost</strong></span>
+          <button type="button" class="btn btn-sm" onclick="focusAuthCard()">Prijava / Nalog</button>
+        `;
+        authCard.style.display = "block";
+      }
+    }
+
+    window.logoutUser = function () {
+      setCurrentUser("gost");
+      document.getElementById("authMessage").textContent = "";
+    };
+
+    window.focusAuthCard = function () {
+      const authCard = document.getElementById("authCard");
+      authCard.style.display = "block";
+      authCard.scrollIntoView({ behavior: "smooth" });
+    };
+
+    const showLoginBtn = document.getElementById("showLoginBtn");
+    const showRegisterBtn = document.getElementById("showRegisterBtn");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authMessage = document.getElementById("authMessage");
+
+    showLoginBtn.addEventListener("click", () => {
+      authMode = "login";
+      showLoginBtn.classList.add("active");
+      showRegisterBtn.classList.remove("active");
+      authSubmitBtn.textContent = "Prijavi se";
+      authMessage.textContent = "";
+    });
+
+    showRegisterBtn.addEventListener("click", () => {
+      authMode = "register";
+      showRegisterBtn.classList.add("active");
+      showLoginBtn.classList.remove("active");
+      authSubmitBtn.textContent = "Napravi nalog";
+      authMessage.textContent = "";
+    });
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("authUsername").value.trim().toLowerCase();
+      const password = document.getElementById("authPassword").value;
+      const users = getUsers();
+
+      if (username.length < 3 || password.length < 4) {
+        authMessage.style.color = "var(--danger)";
+        authMessage.textContent = "Korisničko ime mora imati najmanje 3 znaka, a lozinka najmanje 4.";
+        return;
+      }
+
+      if (authMode === "register") {
+        if (users[username]) {
+          authMessage.style.color = "var(--danger)";
+          authMessage.textContent = "Ovo korisničko ime već postoji. Izaberi drugo ili se prijavi.";
+          return;
+        }
+        users[username] = { password };
+        saveUsers(users);
+        authMessage.style.color = "var(--accent)";
+        authMessage.textContent = "Nalog uspješno kreiran! Prijavljujem te...";
+        setTimeout(() => {
+          document.getElementById("authForm").reset();
+          authMessage.textContent = "";
+          setCurrentUser(username);
+        }, 500);
+      } else {
+        if (!users[username] || users[username].password !== password) {
+          authMessage.style.color = "var(--danger)";
+          authMessage.textContent = "Pogrešno korisničko ime ili lozinka.";
+          return;
+        }
+        document.getElementById("authForm").reset();
+        authMessage.textContent = "";
+        setCurrentUser(username);
+      }
+    });
+
+    // Dnevnik treninga po korisniku
+    function getRunsStorageKey() {
+      return `stepski_vuk_runs_${getCurrentUser()}_v1`;
+    }
+
+    function getDefaultRuns() {
+      return [
+        {
+          id: 1,
+          date: new Date().toISOString().slice(0, 10),
+          type: "Lako trčanje",
+          distance: 5.0,
+          minutes: 31,
+          notes: "Prvi trkački zapis u St3pskom vuku."
+        }
+      ];
+    }
+
+    function getRuns() {
+      const key = getRunsStorageKey();
+      const saved = localStorage.getItem(key);
+      if (!saved) {
+        const initial = getDefaultRuns();
+        localStorage.setItem(key, JSON.stringify(initial));
+        return initial;
+      }
+      return JSON.parse(saved);
+    }
+
+    function saveRuns(runs) {
+      localStorage.setItem(getRunsStorageKey(), JSON.stringify(runs));
+    }
+
+    function getPaceDecimal(distance, minutes) {
+      if (!distance || !minutes) return 0;
+      return minutes / distance;
+    }
+
+    function formatPace(distance, minutes) {
+      if (!distance || !minutes) return "-";
+      const pace = getPaceDecimal(distance, minutes);
+      const mins = Math.floor(pace);
+      const secs = Math.round((pace - mins) * 60);
+      return `${mins}:${secs < 10 ? "0" : ""}${secs} min/km`;
+    }
+
+    // Grafikon napretka (SVG)
+    let chartMode = "km";
+    const chartKmBtn = document.getElementById("chartKmBtn");
+    const chartPaceBtn = document.getElementById("chartPaceBtn");
+    const chartSubtitle = document.getElementById("chartSubtitle");
+    const progressChart = document.getElementById("progressChart");
+
+    chartKmBtn.addEventListener("click", () => {
+      chartMode = "km";
+      chartKmBtn.classList.add("active");
+      chartPaceBtn.classList.remove("active");
+      chartSubtitle.textContent = "Kilometraža (km) kroz zabilježene treninge";
+      renderChart();
+    });
+
+    chartPaceBtn.addEventListener("click", () => {
+      chartMode = "pace";
+      chartPaceBtn.classList.add("active");
+      chartKmBtn.classList.remove("active");
+      chartSubtitle.textContent = "Prosječan tempo (min/km) po treningu (manje minuta po km = brže)";
+      renderChart();
+    });
+
+    function renderChart() {
+      const runs = getRuns().slice(-12);
+      if (runs.length === 0) {
+        progressChart.innerHTML = `<text x="320" y="110" text-anchor="middle" fill="#9eb0a6" font-size="14">Nema podataka za prikaz grafikona.</text>`;
+        return;
+      }
+
+      const width = 640;
+      const height = 210;
+      const padLeft = 44;
+      const padRight = 22;
+      const padTop = 22;
+      const padBottom = 36;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      const values = runs.map((r) =>
+        chartMode === "km" ? Number(r.distance) : Number(getPaceDecimal(r.distance, r.minutes).toFixed(2))
+      );
+
+      const minVal = chartMode === "km" ? 0 : Math.max(2, Math.floor(Math.min(...values) - 0.5));
+      const maxVal = chartMode === "km"
+        ? Math.max(5, Math.ceil(Math.max(...values) * 1.15))
+        : Math.max(minVal + 2, Math.ceil(Math.max(...values) + 0.5));
+
+      const span = maxVal - minVal || 1;
+
+      const points = runs.map((r, i) => {
+        const x = runs.length === 1
+          ? padLeft + plotW / 2
+          : padLeft + (i / (runs.length - 1)) * plotW;
+        const norm = (values[i] - minVal) / span;
+        const y = padTop + plotH - norm * plotH;
+        const shortDate = (r.date || "").slice(5) || `#${i + 1}`;
+        return { x, y, val: values[i], label: shortDate, paceText: formatPace(r.distance, r.minutes) };
+      });
+
+      let gridLines = "";
+      for (let g = 0; g <= 4; g++) {
+        const gy = padTop + (g / 4) * plotH;
+        const tickVal = (maxVal - (g / 4) * span).toFixed(1);
+        gridLines += `
+          <line x1="${padLeft}" y1="${gy}" x2="${width - padRight}" y2="${gy}" stroke="#293a32" stroke-dasharray="3 3" />
+          <text x="${padLeft - 8}" y="${gy + 4}" text-anchor="end" fill="#9eb0a6" font-size="11">${tickVal}</text>
+        `;
+      }
+
+      const linePath = points.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${points[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`;
+
+      const strokeColor = chartMode === "km" ? "#22c55e" : "#eab308";
+
+      const dotsAndLabels = points
+        .map((p) => {
+          const valLabel = chartMode === "km" ? `${p.val.toFixed(1)}` : p.paceText.replace(" min/km", "");
+          return `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${strokeColor}" stroke="#0f1512" stroke-width="1.5" />
+            <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" fill="#eef4f0" font-size="10.5" font-weight="600">${valLabel}</text>
+            <text x="${p.x.toFixed(1)}" y="${height - 10}" text-anchor="middle" fill="#9eb0a6" font-size="10.5">${p.label}</text>
+          `;
+        })
+        .join("");
+
+      progressChart.innerHTML = `
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#3b5247" />
+        <path d="${areaPath}" fill="url(#areaGrad)" />
+        <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        ${dotsAndLabels}
+      `;
+    }
+
+    function renderRuns() {
+      const runs = getRuns();
+      const runsList = document.getElementById("runsList");
+      const totalKmEl = document.getElementById("totalKm");
+      const totalRunsEl = document.getElementById("totalRuns");
+      const avgPaceEl = document.getElementById("avgPace");
+
+      const totalKm = runs.reduce((sum, r) => sum + Number(r.distance), 0);
+      const totalMins = runs.reduce((sum, r) => sum + Number(r.minutes), 0);
+
+      totalKmEl.textContent = `${totalKm.toFixed(1)} km`;
+      totalRunsEl.textContent = runs.length;
+      avgPaceEl.textContent = totalKm > 0 ? formatPace(totalKm, totalMins) : "-";
+
+      renderChart();
+
+      if (runs.length === 0) {
+        runsList.innerHTML = '<p class="muted">Još nema upisanih treninga za ovaj nalog. Dodaj prvi iznad!</p>';
+        return;
+      }
+
+      runsList.innerHTML = runs
+        .slice()
+        .reverse()
+        .map(
+          (r) => `
+          <div class="log-item">
+            <div>
+              <span class="badge">${r.type}</span>
+              <div><strong>${r.date}</strong> • ${Number(r.distance).toFixed(1)} km za ${r.minutes} min (tempo: ${formatPace(r.distance, r.minutes)})</div>
+              ${r.notes ? `<p class="muted" style="margin-top:4px;">${r.notes}</p>` : ""}
+            </div>
+            <button class="btn-danger" onclick="deleteRun(${r.id})">Obriši</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.deleteRun = function (id) {
+      const updated = getRuns().filter((r) => r.id !== id);
+      saveRuns(updated);
+      renderRuns();
+    };
+
+    document.getElementById("date").value = new Date().toISOString().slice(0, 10);
+
+    document.getElementById("runForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const runs = getRuns();
+      const newRun = {
+        id: Date.now(),
+        date: document.getElementById("date").value,
+        type: document.getElementById("type").value,
+        distance: parseFloat(document.getElementById("distance").value),
+        minutes: parseFloat(document.getElementById("minutes").value),
+        notes: document.getElementById("notes").value.trim()
+      };
+      runs.push(newRun);
+      saveRuns(runs);
+      document.getElementById("prefillNotice").style.display = "none";
+      renderRuns();
+      e.target.reset();
+      document.getElementById("date").value = new Date().toISOString().slice(0, 10);
+    });
+
+    // Kalkulator kalorija, makrosa i unosa vode
+    const nutritionCalcForm = document.getElementById("nutritionCalcForm");
+    const nutritionCalcResult = document.getElementById("nutritionCalcResult");
+
+    function calculateNutrition() {
+      const sex = document.getElementById("calcSex").value;
+      const age = Number(document.getElementById("calcAge").value) || 28;
+      const height = Number(document.getElementById("calcHeight").value) || 178;
+      const weight = Number(document.getElementById("calcWeight").value) || 75;
+      const activity = Number(document.getElementById("calcActivity").value) || 1.55;
+      const goal = document.getElementById("calcGoal").value;
+      const runMins = Math.max(0, Number(document.getElementById("calcRunMins").value) || 0);
+
+      // Mifflin-St Jeor BMR + aktivnost + okvirni dodatak za trčanje
+      const bmr = sex === "male"
+        ? 10 * weight + 6.25 * height - 5 * age + 5
+        : 10 * weight + 6.25 * height - 5 * age - 161;
+
+      const extraRunKcal = runMins * 8;
+      let targetKcal = Math.round(bmr * activity + extraRunKcal);
+
+      if (goal === "cut") targetKcal = Math.max(1300, targetKcal - 350);
+      if (goal === "bulk") targetKcal += 300;
+
+      // Makronutrijenti (okvirni sportski raspored)
+      const proteinGrams = Math.round(weight * (goal === "cut" ? 1.8 : 1.6));
+      const fatGrams = Math.round((targetKcal * 0.25) / 9);
+      const carbGrams = Math.max(50, Math.round((targetKcal - proteinGrams * 4 - fatGrams * 9) / 4));
+
+      // Voda: ~33 ml/kg bazno + ~12 ml po minutu trčanja
+      const waterLiters = ((weight * 33 + runMins * 12) / 1000).toFixed(1);
+
+      nutritionCalcResult.style.display = "block";
+      nutritionCalcResult.innerHTML = `
+        <div style="font-weight:700; color:var(--accent);">Tvoje okvirne dnevne potrebe:</div>
+        <div class="calc-metrics">
+          <div class="metric-pill">
+            <div class="metric-num">${targetKcal} kcal</div>
+            <div class="metric-sub">Dnevne kalorije</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-num">${carbGrams} g</div>
+            <div class="metric-sub">Ugljeni hidrati</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-num">${proteinGrams} g</div>
+            <div class="metric-sub">Proteini</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-num">${fatGrams} g</div>
+            <div class="metric-sub">Masti</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-num">${waterLiters} L</div>
+            <div class="metric-sub">Voda (uključujući ${runMins} min trčanja)</div>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:10px; font-size:0.8rem;">Napomena: Informativna procjena. Po visokoj temperaturi ili jačem znojenju dodaj još tečnosti i elektrolita.</p>
+      `;
+    }
+
+    nutritionCalcForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      calculateNutrition();
+    });
+
+    // Višesedmični progresivni planovi treninga
+    function makeStandardWeek(weekNum, focus, mon, tue, wed, thu, fri, sat, sun) {
+      return {
+        week: weekNum,
+        focus,
+        days: [
+          { day: "Ponedjeljak", task: mon },
+          { day: "Utorak", task: tue },
+          { day: "Srijeda", task: wed },
+          { day: "Četvrtak", task: thu },
+          { day: "Petak", task: fri },
+          { day: "Subota", task: sat },
+          { day: "Nedjelja", task: sun }
+        ]
+      };
+    }
+
+    const plans = {
+      "5k_pocetnik": {
+        title: "Prvih 5 km (8 sedmica)",
+        weeks: [
+          makeStandardWeek(1, "Upoznavanje sa ritmom (smjene hodanja i laganog trčanja)",
+            "25 min ukupno: naizmjenično 1 min lagano trčanje / 2 min hodanje",
+            "Odmor ili 20 min šetnje + istezanje",
+            "25 min ukupno: naizmjenično 1 min lagano trčanje / 2 min hodanje",
+            "Snaga za noge i trup (15–20 min)",
+            "Slobodan dan",
+            "25 min lagane šetnje na svježem zraku",
+            "Odmor i oporavak"),
+          makeStandardWeek(2, "Produžavamo dionice trčanja",
+            "28 min ukupno: naizmjenično 2 min trčanje / 2 min hodanje",
+            "Odmor + mobilnost kukova i listova",
+            "28 min ukupno: naizmjenično 2 min trčanje / 1.5 min hodanje",
+            "Snaga (20 min: čučnjevi, most za gluteus, plank)",
+            "Slobodan dan",
+            "30 min lagano: 2 min trčanje / 2 min hodanje",
+            "Odmor"),
+          makeStandardWeek(3, "Više trčanja, manje hodanja",
+            "30 min ukupno: naizmjenično 3 min trčanje / 1.5 min hodanje",
+            "Odmor ili lagana šetnja",
+            "30 min ukupno: naizmjenično 3 min trčanje / 1 min hodanje",
+            "Snaga za trkače (20 min)",
+            "Slobodan dan",
+            "32 min ukupno: naizmjenično 4 min trčanje / 1.5 min hodanje",
+            "Odmor"),
+          makeStandardWeek(4, "Sedmica stabilizacije i oporavka",
+            "25 min opušteno: 3 min trčanje / 1.5 min hodanje",
+            "Odmor + istezanje",
+            "25 min opušteno: 4 min trčanje / 1.5 min hodanje",
+            "Lagana snaga i stabilnost (15 min)",
+            "Slobodan dan",
+            "30 min lagano kretanje po želji",
+            "Odmor"),
+          makeStandardWeek(5, "Prvi duži blokovi bez stajanja",
+            "32 min ukupno: 5 min trčanje / 1 min hodanje",
+            "Odmor ili šetnja",
+            "32 min ukupno: 2 x 8 min lagano trčanje (2 min hodanje između)",
+            "Snaga (20–25 min)",
+            "Slobodan dan",
+            "35 min ukupno: 6 min trčanje / 1 min hodanje",
+            "Odmor"),
+          makeStandardWeek(6, "Gradimo sigurnost u nogama",
+            "32 min ukupno: 2 x 10 min trčanje (2 min hodanje između)",
+            "Odmor + mobilnost",
+            "32 min ukupno: 8 min trčanje / 1 min hodanje / 8 min trčanje",
+            "Snaga (20 min)",
+            "Slobodan dan",
+            "38 min ukupno: 10 min trčanje / 1 min hodanje / 10 min trčanje",
+            "Odmor"),
+          makeStandardWeek(7, "Blizu cilja od 5 km",
+            "30 min: 12 min lagano trčanje / 1 min hodanje / 10 min trčanje",
+            "Odmor",
+            "25 min lagano trčanje uz kratka ubrzanja (3 x 15 s)",
+            "Lagana snaga (15 min)",
+            "Slobodan dan",
+            "35–40 min opuštenog trčanja sa minimalno pauza",
+            "Odmor"),
+          makeStandardWeek(8, "Završna sedmica — 5 km za pamćenje",
+            "25 min lagano trčanje (razgovorni tempo)",
+            "Odmor + lagano istezanje",
+            "20 min lagano + 3 kratka ubrzanja za osjećaj ritma",
+            "Odmor ili lagana šetnja",
+            "Potpuni odmor i dobra hidratacija",
+            "CILJNI TRENING: 5 km (ili 30–35 min) svojim ritmom!",
+            "Slavlje i zaslužen oporavak")
+        ]
+      },
+      "10k_napredak": {
+        title: "Napredak na 10 km (8 sedmica)",
+        weeks: [
+          makeStandardWeek(1, "Baza i lagani ritam", "Odmor ili lagana šetnja", "5 km lagano trčanje (Zona 2)", "Snaga za trkače (25 min)", "5 km opušteno + 4 kratka ubrzanja po 20 s", "Slobodan dan", "6 km lagano trčanje", "Odmor i istezanje"),
+          makeStandardWeek(2, "Uvod u intervale", "Odmor", "Intervali: 5 x 400 m življe (90 s lagano između)", "Snaga (25 min)", "5 km lagano trčanje", "Slobodan dan", "7 km dugo, opušteno trčanje", "Odmor"),
+          makeStandardWeek(3, "Uvod u tempo dionice", "Odmor ili šetnja", "6 km: 1.5 km zagrijavanje + 3 km umjeren tempo + 1.5 km opuštanje", "Snaga (30 min)", "5 km veoma lagano trčanje", "Slobodan dan", "8 km dugo trčanje laganim tempom", "Odmor"),
+          makeStandardWeek(4, "Sedmica oporavka i upijanja treninga", "Odmor", "4.5 km lagano trčanje", "Lagana snaga i mobilnost (20 min)", "5 km opušteno trčanje", "Slobodan dan", "6 km lagano trčanje po ravnom", "Odmor"),
+          makeStandardWeek(5, "Jačanje brzine i praga", "Odmor", "Intervali: 6 x 500 m življe (90 s oporavka)", "Snaga (25–30 min)", "6 km lagano trčanje", "Slobodan dan", "8.5 km dugo trčanje laganim tempom", "Odmor"),
+          makeStandardWeek(6, "Duži tempo blokovi", "Odmor ili šetnja", "7 km: 1.5 km zagrijavanje + 4 km čvrst ritam + 1.5 km opuštanje", "Snaga (25 min)", "5 km lagano trčanje", "Slobodan dan", "9 km dugo trčanje opuštenim tempom", "Odmor"),
+          makeStandardWeek(7, "Priprema nogu za 10 km", "Odmor", "Intervali: 4 x 800 m u tempu blizu 10 km (2 min oporavka)", "Lagana snaga (20 min)", "5 km lagano trčanje", "Slobodan dan", "6 km lagano trčanje (bez forsiranja)", "Odmor"),
+          makeStandardWeek(8, "Sedmica 10 km izazova", "Odmor", "4 km veoma lagano trčanje", "Lagano istezanje i šetnja", "Potpuni odmor", "Slobodan dan i priprema obroka", "CILJNI TRENING: 10 km kontrolisanim tempom!", "Oporavak i šetnja")
+        ]
+      },
+      "polumaraton_21k": {
+        title: "Polumaraton 21,1 km (10 sedmica)",
+        weeks: [
+          makeStandardWeek(1, "Sedmica 1/10 — Aerobna baza", "30 min lagana šetnja + mobilnost", "5 km lagano", "Snaga (30 min)", "6 km lagano", "Slobodan dan", "4 km opušteno", "9 km dugo lagano trčanje"),
+          makeStandardWeek(2, "Sedmica 2/10 — Rastu duža trčanja", "30 min šetnja + istezanje", "5 km lagano + 4 x 20 s ubrzanja", "Snaga (30 min)", "6 km lagano", "Slobodan dan", "5 km lagano", "11 km dugo lagano trčanje"),
+          makeStandardWeek(3, "Sedmica 3/10 — Prvi ritam na srednjoj distanci", "Odmor ili šetnja", "6 km (uključujući 2 km u tempu polumaratona)", "Snaga (30 min)", "6 km lagano", "Slobodan dan", "4 km opušteno", "12 km dugo lagano trčanje"),
+          makeStandardWeek(4, "Sedmica 4/10 — Sedmica oporavka", "Odmor + mobilnost", "5 km lagano", "Lagana snaga (20 min)", "5 km opušteno", "Slobodan dan", "4 km lagano", "8 km opušteno trčanje"),
+          makeStandardWeek(5, "Sedmica 5/10 — Izdržljivost i hidratacija", "30 min šetnja + istezanje", "6 km lagano", "Snaga (30 min)", "7 km (uključujući 3 km ciljnog tempa)", "Slobodan dan", "5 km lagano", "14 km dugo trčanje + vježba unosa vode"),
+          makeStandardWeek(6, "Sedmica 6/10 — Snaga i tempo", "Odmor", "Intervali: 5 x 1000 m življe (2 min oporavka)", "Snaga (30 min)", "6 km lagano", "Slobodan dan", "5 km opušteno", "15 km dugo lagano trčanje"),
+          makeStandardWeek(7, "Sedmica 7/10 — Najduže trčanje u ciklusu", "30 min šetnja + mobilnost", "6 km lagano", "Snaga (25 min)", "7 km (uključujući 4 km ciljnog tempa)", "Slobodan dan", "4 km lagano", "17 km dugo trčanje laganim tempom"),
+          makeStandardWeek(8, "Sedmica 8/10 — Aktivni oporavak", "Odmor", "5 km lagano", "Lagana snaga (20 min)", "5 km opušteno", "Slobodan dan", "4 km lagano", "10 km opušteno trčanje"),
+          makeStandardWeek(9, "Sedmica 9/10 — Brušenje tempa (tapering počinje)", "30 min šetnja + istezanje", "6 km: 3 km ciljni tempo polumaratona", "Snaga (20 min)", "5 km lagano", "Slobodan dan", "4 km lagano", "11 km lagano do umjereno"),
+          makeStandardWeek(10, "Sedmica 10/10 — Polumaraton 21,1 km", "Odmor + istezanje", "4 km lagano", "20 min lagana šetnja", "3 km veoma lagano", "Potpuni odmor i ugljeni hidrati", "CILJNI DAN: Polumaraton 21,1 km!", "Potpuni oporavak")
+        ]
+      },
+      "odrzavanje_brzina": {
+        title: "Održavanje forme i brzine (8 sedmica)",
+        weeks: [
+          makeStandardWeek(1, "Sedmica 1/8 — Svježina i korak", "Odmor", "5 km (uključujući 2 km tempo)", "Snaga i trup (25 min)", "5 km lagano", "Slobodan dan", "6 x 200 m brže (1 min oporavka)", "7 km lagano"),
+          makeStandardWeek(2, "Sedmica 2/8 — Više brzine", "Odmor", "6 km (uključujući 3 km tempo)", "Snaga i trup (25 min)", "5 km lagano", "Slobodan dan", "8 x 200 m brže (1 min oporavka)", "8 km lagano"),
+          makeStandardWeek(3, "Sedmica 3/8 — Kratke brze dionice", "Odmor", "5 km lagano", "Snaga i trup (25 min)", "6 km (uključujući 3 km tempo)", "Slobodan dan", "6 x 400 m življe (90 s oporavka)", "8 km lagano"),
+          makeStandardWeek(4, "Sedmica 4/8 — Sedmica oporavka", "Odmor + mobilnost", "4 km lagano", "Lagana snaga (20 min)", "5 km opušteno", "Slobodan dan", "4 km lagano + 4 ubrzanja po 20 s", "6 km lagano"),
+          makeStandardWeek(5, "Sedmica 5/8 — Stabilan ritam", "Odmor", "6 km (uključujući 3.5 km tempo)", "Snaga i trup (25 min)", "5 km lagano", "Slobodan dan", "8 x 300 m življe (75 s oporavka)", "8.5 km lagano"),
+          makeStandardWeek(6, "Sedmica 6/8 — Eksplozivnost i kontrola", "Odmor", "5 km lagano", "Snaga i trup (25 min)", "6 km (uključujući 4 km tempo)", "Slobodan dan", "10 x 200 m brže (60 s oporavka)", "9 km lagano"),
+          makeStandardWeek(7, "Sedmica 7/8 — Puni ritam", "Odmor", "6 km (uključujući 3 km tempo)", "Snaga (20 min)", "5 km lagano", "Slobodan dan", "5 x 400 m življe (75 s oporavka)", "7 km lagano"),
+          makeStandardWeek(8, "Sedmica 8/8 — Test forme i oporavak", "Odmor", "4 km lagano", "Lagana mobilnost (15 min)", "3 km veoma lagano", "Potpuni odmor", "Test 5 km (ili 30 min) po osjećaju", "Oporavak i istezanje")
+        ]
+      }
+    };
+
+    const planSelect = document.getElementById("planSelect");
+    const weekSelect = document.getElementById("weekSelect");
+    const prevWeekBtn = document.getElementById("prevWeekBtn");
+    const nextWeekBtn = document.getElementById("nextWeekBtn");
+    const planTitle = document.getElementById("planTitle");
+    const weekSubtitle = document.getElementById("weekSubtitle");
+    const planDays = document.getElementById("planDays");
+    const weekProgressText = document.getElementById("weekProgressText");
+    const weekPercentText = document.getElementById("weekPercentText");
+    const weekProgressFill = document.getElementById("weekProgressFill");
+
+    function populateWeeksDropdown(selectedWeekIndex = 0) {
+      const plan = plans[planSelect.value];
+      weekSelect.innerHTML = plan.weeks
+        .map((w, idx) => `<option value="${idx}">Sedmica ${w.week} od ${plan.weeks.length}</option>`)
+        .join("");
+      weekSelect.value = String(Math.min(Math.max(0, selectedWeekIndex), plan.weeks.length - 1));
+    }
+
+    function getPlanStorageKey() {
+      return `stepski_vuk_plan_${getCurrentUser()}_v2`;
+    }
+
+    function getCompletedPlanItems() {
+      return JSON.parse(localStorage.getItem(getPlanStorageKey()) || "{}");
+    }
+
+    window.togglePlanItem = function (key) {
+      const state = getCompletedPlanItems();
+      state[key] = !state[key];
+      localStorage.setItem(getPlanStorageKey(), JSON.stringify(state));
+      renderPlan();
+    };
+
+    function isRunningTask(taskText) {
+      const lower = taskText.toLowerCase();
+      const nonRunKeywords = ["odmor", "slobodan dan", "snaga", "šetnja", "istezanje", "mobilnost", "priprema obroka", "slavlje"];
+      if (nonRunKeywords.some((kw) => lower.includes(kw)) && !lower.includes("trčanje") && !lower.includes("intervali") && !lower.includes("tempo")) {
+        return false;
+      }
+      return lower.includes("trčanje") || lower.includes("km") || lower.includes("intervali") || lower.includes("tempo") || lower.includes("test");
+    }
+
+    function inferRunDetails(taskText) {
+      const lower = taskText.toLowerCase();
+      let type = "Lako trčanje";
+      if (lower.includes("intervali")) type = "Intervali";
+      else if (lower.includes("tempo") || lower.includes("ciljnog tempa")) type = "Tempo";
+      else if (lower.includes("dugo")) type = "Dugo trčanje";
+
+      const kmMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*km/);
+      let distance = kmMatch ? parseFloat(kmMatch[1].replace(",", ".")) : null;
+
+      const minMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*min/);
+      let minutes = minMatch ? parseFloat(minMatch[1].replace(",", ".")) : null;
+
+      if (!distance && minutes) {
+        distance = Number(((minutes / 60) * 8.5).toFixed(1));
+      }
+      if (!minutes && distance) {
+        minutes = Math.round(distance * 6);
+      }
+      if (!distance) distance = 4.0;
+      if (!minutes) minutes = 25;
+
+      return { type, distance, minutes };
+    }
+
+    window.logTaskToJournal = function (planKey, weekNum, dayIdx, itemKey) {
+      const plan = plans[planKey];
+      const weekData = plan.weeks.find((w) => w.week === weekNum);
+      const item = weekData.days[dayIdx];
+      const inferred = inferRunDetails(item.task);
+
+      const state = getCompletedPlanItems();
+      state[itemKey] = true;
+      localStorage.setItem(getPlanStorageKey(), JSON.stringify(state));
+      renderPlan();
+
+      document.getElementById("date").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("type").value = inferred.type;
+      document.getElementById("distance").value = inferred.distance;
+      document.getElementById("minutes").value = inferred.minutes;
+      document.getElementById("notes").value = `Plan: ${plan.title}, Sedmica ${weekNum} (${item.day}) — ${item.task}`;
+
+      const notice = document.getElementById("prefillNotice");
+      notice.style.display = "block";
+      notice.textContent = `Prebačen trening iz plana (${item.day}: "${item.task}"). Provjeri ili prilagodi km/minute i klikni "Sačuvaj trening".`;
+
+      openTab("dnevnik");
+    };
+
+    function renderPlan() {
+      const selectedPlanKey = planSelect.value;
+      const plan = plans[selectedPlanKey];
+      const weekIdx = Number(weekSelect.value || 0);
+      const weekData = plan.weeks[weekIdx];
+      const completed = getCompletedPlanItems();
+
+      planTitle.textContent = `${plan.title} — Sedmica ${weekData.week}`;
+      weekSubtitle.textContent = `Fokus: ${weekData.focus}`;
+
+      prevWeekBtn.disabled = weekIdx === 0;
+      nextWeekBtn.disabled = weekIdx === plan.weeks.length - 1;
+
+      let doneCount = 0;
+      planDays.innerHTML = weekData.days
+        .map((item, dayIdx) => {
+          const itemKey = `${selectedPlanKey}_w${weekData.week}_d${dayIdx}`;
+          const isDone = !!completed[itemKey];
+          if (isDone) doneCount++;
+          const showJournalBtn = isRunningTask(item.task);
+          return `
+            <div class="plan-day">
+              <div class="plan-check">
+                <input type="checkbox" ${isDone ? "checked" : ""} onchange="togglePlanItem('${itemKey}')" />
+                <span class="${isDone ? "done" : ""}"><strong>${item.day}:</strong> ${item.task}</span>
+              </div>
+              ${
+                showJournalBtn
+                  ? `<button type="button" class="btn btn-sm btn-outline" onclick="logTaskToJournal('${selectedPlanKey}', ${weekData.week}, ${dayIdx}, '${itemKey}')">+ U dnevnik</button>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+
+      const totalDays = weekData.days.length;
+      const pct = Math.round((doneCount / totalDays) * 100);
+      weekProgressText.textContent = `Završeno: ${doneCount} / ${totalDays} dana`;
+      weekPercentText.textContent = `${pct}%`;
+      weekProgressFill.style.width = `${pct}%`;
+    }
+
+    planSelect.addEventListener("change", () => {
+      populateWeeksDropdown(0);
+      renderPlan();
+    });
+
+    weekSelect.addEventListener("change", renderPlan);
+
+    prevWeekBtn.addEventListener("click", () => {
+      const current = Number(weekSelect.value || 0);
+      if (current > 0) {
+        weekSelect.value = String(current - 1);
+        renderPlan();
+      }
+    });
+
+    nextWeekBtn.addEventListener("click", () => {
+      const current = Number(weekSelect.value || 0);
+      const max = plans[planSelect.value].weeks.length - 1;
+      if (current < max) {
+        weekSelect.value = String(current + 1);
+        renderPlan();
+      }
+    });
+
+    // Inicijalizacija
+    updateAuthUI();
+    renderRuns();
+    populateWeeksDropdown(0);
+    renderPlan();
+    calculateNutrition();
+  </script>
+</body>
+</html>
