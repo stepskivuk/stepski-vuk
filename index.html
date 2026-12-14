@@ -171,19 +171,65 @@
       margin-bottom: 14px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .lessons-stack {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .lesson-card {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
     }
 
-    .lesson-item,
+    .lesson-card.done {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .lesson-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .lesson-intro {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .lesson-points {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .lesson-points li {
+      margin-bottom: 5px;
+    }
+
     .plan-item,
     .log-item {
       background: var(--card-elevated);
@@ -196,7 +242,6 @@
       gap: 12px;
     }
 
-    .lesson-item.done,
     .plan-item.done {
       border-color: rgba(34, 197, 94, 0.5);
       background: rgba(34, 197, 94, 0.08);
@@ -235,10 +280,15 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 7px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button.btn-secondary:hover {
+      border-color: var(--accent);
     }
 
     button.btn-danger {
@@ -334,7 +384,7 @@
         <div class="brand-badge">SV</div>
         <div>
           <h1>St3pski vuk</h1>
-          <p>Aplikacija za trčanje — Akademija, Dnevnik, Ishrana i Planer</p>
+          <p>Trkačka baza — Akademija • Dnevnik • Ishrana • Planer treninga</p>
         </div>
       </div>
       <div class="stats-bar">
@@ -352,12 +402,12 @@
   </nav>
 
   <main>
-    <!-- TAB 1: AKADEMIJA -->
+    <!-- TAB 1: AKADEMIJA (8 LEKCIJA) -->
     <section id="tab-akademija" class="tab-panel active">
       <div class="card">
-        <h2>Akademija trčanja</h2>
-        <p class="subtitle">Označi završene lekcije i prati svoj napredak u tehnici, disanju i izdržljivosti.</p>
-        <div id="lessonsList" class="grid-2"></div>
+        <h2>Akademija trčanja — 8 ključnih lekcija</h2>
+        <p class="subtitle">Prođi kroz lekcije i označi završene kako bi pratio svoj napredak na ovom uređaju.</p>
+        <div id="lessonsList" class="lessons-stack"></div>
       </div>
     </section>
 
@@ -475,17 +525,89 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "st3pski_vuk_state_v1";
+    const STORAGE_KEY = "st3pski_vuk_state_v2";
 
-    const DEFAULT_LESSONS = [
-      { id: 1, title: "1. Osnove držanja tijela pri trčanju", duration: "6 min" },
-      { id: 2, title: "2. Ritmično disanje kroz nos i usta", duration: "7 min" },
-      { id: 3, title: "3. Kadenca i izbjegavanje predugog koraka", duration: "8 min" },
-      { id: 4, title: "4. Lagan tempo (Zone 2) za jaku bazu", duration: "9 min" },
-      { id: 5, title: "5. Zagrijavanje i mobilnost prije starta", duration: "6 min" },
-      { id: 6, title: "6. Intervali i razvoj brzine", duration: "8 min" },
-      { id: 7, title: "7. Trčanje uzbrdo i nizbrdo bez povreda", duration: "7 min" },
-      { id: 8, title: "8. Oporavak, san i prevencija pretreniranosti", duration: "7 min" }
+    const LESSONS_8 = [
+      {
+        id: 1,
+        title: "Fiziologija trčanja i energija",
+        intro: "Kako tijelo proizvodi energiju i prilagođava se naporu.",
+        points: [
+          "Aerobna zona (lako trčanje): mišići dobijaju dovoljno kiseonika, sagorijeva se kombinacija masti i glikogena, a razgovor tokom trčanja je lagan i gradi kapilarnu mrežu.",
+          "Anaerobni prag: tačka iznad koje se laktat nakuplja brže nego što ga tijelo čisti; tempo je zahtjevan i kratko se održava.",
+          "Oporavak i superkompenzacija: tijelo ne jača tokom samog treninga, nego između treninga — dok spavaš, jedeš i odmaraš."
+        ]
+      },
+      {
+        id: 2,
+        title: "Vrste treninga i struktura sedmice",
+        intro: "Zašto različiti treninzi služe različitim ciljevima.",
+        points: [
+          "Lako trčanje: čini većinu volumena za dugoročni napredak i jačanje tkiva.",
+          "Tempo trening: stabilan brži ritam koji podiže prag izdržljivosti.",
+          "Intervali i dugo trčanje: intervali razvijaju brzinu i maksimalnu potrošnju kiseonika, dok dugo trčanje gradi izdržljivost."
+        ]
+      },
+      {
+        id: 3,
+        title: "Zone pulsa i ritam napora",
+        intro: "Kako prepoznati pravi intenzitet bez nepotrebnog iscrpljivanja.",
+        points: [
+          "Zona 2 (60–70% max pulsa): razgovor u punim rečenicama bez hvatanja zraka; razvija mitohondrije i ekonomičnost trčanja.",
+          "Zone 3 i 4 (75–88% max pulsa): razgovor u kratkim frazama; odlične za poboljšanje tempa na 5 km i 10 km.",
+          "Zona 5 (maksimalni napor/intervali): kratke brze dionice uz potpun oporavak i obavezno dobro zagrijavanje."
+        ]
+      },
+      {
+        id: 4,
+        title: "Tehnika trčanja, držanje i kadenca",
+        intro: "Efikasan korak štedi energiju i smanjuje opterećenje zglobova.",
+        points: [
+          "Uspravno, opušteno držanje tijela sa blagim nagibom naprijed iz gležnjeva, bez grčenja ramena i šaka.",
+          "Kraći, češći koraci (viša kadenca) smanjuju prekomjerno doskakivanje ispred težišta tijela.",
+          "Ruke savijene oko 90 stepeni kreću se naprijed-nazad uz tijelo, ne ukrštajući se preko sredine."
+        ]
+      },
+      {
+        id: 5,
+        title: "Disanje i kontrola ritma",
+        intro: "Stabilno disanje pomaže da zadržiš miran ritam i kad napor raste.",
+        points: [
+          "U laganom trčanju disanje je mirno i ravnomjerno; kombinacija nosa i usta pomaže pri većem protoku zraka.",
+          "Usklađivanje koraka i udaha/izdaha (npr. 3:2 ili 2:2) olakšava kontrolu ritma na ravnom i na uzbrdicama.",
+          "Ako te hvata panika u dahu, uspori na par minuta umjesto da forsiraš tempo."
+        ]
+      },
+      {
+        id: 6,
+        title: "Prevencija najčešćih povreda",
+        intro: "Većina povreda dolazi od naglog povećanja opterećenja ili prebrzih lakih dana.",
+        points: [
+          "Koljeno trkača i ahilova tetiva: često se javljaju pri naglom povećanju kilometraže, uzbrdica ili tvrde podloge; pomaže postepeno povećanje i jačanje gluteusa i listova.",
+          "„Shin splints“ (bol u potkoljenici): često povezan sa istrošenim patikama ili previše naglih ubrzanja.",
+          "Uključi 1–2 kratka treninga snage sedmično (gluteusi, listovi, trup) i prati istrošenost patika."
+        ]
+      },
+      {
+        id: 7,
+        title: "Ishrana i hidratacija oko trčanja",
+        intro: "Pravilno gorivo i tečnost podržavaju trening i brži oporavak.",
+        points: [
+          "Ugljeni hidrati su glavni izvor energije za brže i duže treninge, dok proteini pomažu obnovi mišićnog tkiva.",
+          "Ne kreći na duže trčanje potpuno dehidriran i nadoknadi vodu i elektrolite poslije napora.",
+          "Teške i masne obroke izbjegavaj neposredno prije trčanja da izbjegneš nelagodu u stomaku."
+        ]
+      },
+      {
+        id: 8,
+        title: "Slušaj svoje tijelo i dugoročna dosljednost",
+        intro: "Pametno prilagođavanje plana je ključ napretka bez sagorijevanja.",
+        points: [
+          "Neuobičajeno visok jutarnji puls, teške noge pri sporom tempu, loš san ili razdražljivost su signal za lakši trening ili slobodan dan.",
+          "Bol koja je oštra, jednostrana ili se pogoršava tokom trčanja zahtijeva pauzu i oprez.",
+          "Dosljednost iz sedmice u sedmicu vrijedi mnogo više od jednog herojskog treninga pa duge pauze."
+        ]
+      }
     ];
 
     const DEFAULT_PLAN = [
@@ -547,24 +669,42 @@
     function updateHeaderStats() {
       const totalKm = state.runs.reduce((sum, r) => sum + Number(r.distance || 0), 0);
       document.getElementById("headerKm").textContent = totalKm.toFixed(1);
-      document.getElementById("headerLessons").textContent = `${state.completedLessons.length}/${DEFAULT_LESSONS.length}`;
+      document.getElementById("headerLessons").textContent = `${state.completedLessons.length}/${LESSONS_8.length}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function renderLessons() {
       const container = document.getElementById("lessonsList");
       container.innerHTML = "";
-      DEFAULT_LESSONS.forEach((lesson) => {
+      LESSONS_8.forEach((lesson) => {
         const isDone = state.completedLessons.includes(lesson.id);
-        const div = document.createElement("div");
-        div.className = "lesson-item" + (isDone ? " done" : "");
-        div.innerHTML = `
-          <div>
-            <div class="item-title">${escapeHtml(lesson.title)}</div>
-            <div class="item-meta">Trajanje: ${escapeHtml(lesson.duration)} · ${isDone ? "Završeno" : "U toku"}</div>
+        const card = document.createElement("article");
+        card.className = "lesson-card" + (isDone ? " done" : "");
+
+        const pointsHtml = lesson.points
+          .map((pt) => `<li>${escapeHtml(pt)}</li>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="lesson-header">
+            <div>
+              <span class="lesson-num">Lekcija ${lesson.id} od ${LESSONS_8.length}</span>
+              <div class="lesson-title">${escapeHtml(lesson.title)}</div>
+            </div>
+            <button type="button" class="btn-secondary">${isDone ? "Završeno ✓" : "Označi završeno"}</button>
           </div>
-          <button type="button" class="btn-secondary">${isDone ? "Poništi" : "Završeno"}</button>
+          <p class="lesson-intro">${escapeHtml(lesson.intro)}</p>
+          <ul class="lesson-points">${pointsHtml}</ul>
         `;
-        div.querySelector("button").addEventListener("click", () => {
+
+        card.querySelector("button").addEventListener("click", () => {
           if (isDone) {
             state.completedLessons = state.completedLessons.filter((id) => id !== lesson.id);
           } else {
@@ -574,7 +714,8 @@
           renderLessons();
           updateHeaderStats();
         });
-        container.appendChild(div);
+
+        container.appendChild(card);
       });
     }
 
@@ -657,15 +798,6 @@
       });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // Event listeners
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
@@ -714,7 +846,6 @@
       document.getElementById("planTitle").value = "";
     });
 
-    // Inicijalni prikaz
     renderLessons();
     renderRuns();
     renderPlan();
